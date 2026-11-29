@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b3d91">
+  <title>SmartPark · Borne d’accès</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="brand">
+      <span class="brand-mark">P</span>
+      <div>
+        <p>SmartPark</p>
+        <small>Contrôle d’accès par smartphone</small>
+      </div>
+    </header>
+
+    <section class="gate-card" aria-labelledby="gate-title">
+      <p class="eyebrow">BORNE ACTIVE</p>
+      <h1 id="gate-title">Entrée du parking</h1>
+      <p id="gate-help">Scannez le QR code de réservation avant le passage du véhicule.</p>
+      <div class="gate-selector" aria-label="Choisir la borne">
+        <button id="entry-mode" type="button" aria-pressed="true">Entrée</button>
+        <button id="exit-mode" type="button" aria-pressed="false">Sortie</button>
+      </div>
+    </section>
+
+    <section class="scanner-card" aria-labelledby="scanner-title">
+      <div class="section-title">
+        <div>
+          <p class="eyebrow">ÉTAPE <span id="step-number">1</span>/2</p>
+          <h2 id="scanner-title">Vérification du QR code</h2>
+        </div>
+        <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+      </div>
+
+      <video id="camera-preview" playsinline muted hidden></video>
+      <canvas id="motion-canvas" width="96" height="72" hidden></canvas>
+      <canvas id="qr-canvas" width="640" height="480" hidden></canvas>
+
+      <div id="passage-panel" class="passage-panel" hidden>
+        <strong id="passage-title">QR code accepté</strong>
+        <p>La caméra surveille maintenant le passage de la voiture.</p>
+        <button id="simulate-passage" type="button">Simuler le passage</button>
+      </div>
+
+      <div id="ticket-panel" class="ticket-panel" hidden>
+        <strong>Ticket temporaire du client</strong>
+        <p>Le client doit photographier ce QR et le présenter à la sortie.</p>
+        <div id="ticket-qr" class="ticket-qr"></div>
+        <code id="ticket-token"></code>
+      </div>
+
+      <div id="payment-panel" class="payment-panel" hidden>
+        <strong>Paiement horaire requis</strong>
+        <dl>
+          <div><dt>Durée</dt><dd id="payment-duration">—</dd></div>
+          <div><dt>Tarif</dt><dd id="payment-rate">—</dd></div>
+          <div><dt>Montant</dt><dd id="payment-amount">—</dd></div>
+        </dl>
+        <button id="confirm-payment" type="button">Confirmer le paiement</button>
+      </div>
+
+      <div class="actions">
+        <button id="start-camera" class="primary" type="button">Activer la caméra</button>
+        <button id="stop-camera" type="button" hidden>Arrêter</button>
+      </div>
+      <button id="test-sound" type="button">Tester le son</button>
+
+      <form id="manual-form">
+        <label for="qr-token">Test manuel du QR</label>
+        <input id="qr-token" name="qr-token" value="SPK1:DEMO-P01:VALID" required autocomplete="off">
+        <button class="secondary" type="submit">Vérifier ce code</button>
+      </form>
+
+      <section id="walk-in-section" class="walk-in-section">
+        <h3>Client sans réservation</h3>
+        <p>Créer une visite temporaire si une place est disponible.</p>
+        <button id="create-walk-in" type="button">Enregistrer une entrée sans réservation</button>
+      </section>
+
+      <p id="result" class="result" role="status">Borne prête.</p>
+      <details>
+        <summary>Codes disponibles pour la démonstration</summary>
+        <ul>
+          <li><code>SPK1:DEMO-P01:VALID</code></li>
+          <li><code>SPK1:DEMO-P01:OVERTIME</code> — réservation dépassée</li>
+          <li><code>SPK1:DEMO-P01:EXPIRED</code></li>
+          <li><code>SPK1:DEMO-P01:CANCELLED</code></li>
+        </ul>
+      </details>
+    </section>
+
+    <button id="reset-demo" class="reset" type="button">Réinitialiser le scénario</button>
+    <p class="device-id">Appareil <span id="device-id"></span></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script src="config.js?v=6"></script>
+  <script src="logic.js?v=6"></script>
+  <script src="mock-api.js?v=6"></script>
+  <script src="api.js?v=6"></script>
+  <script src="app.js?v=6"></script>
+</body>
+</html>

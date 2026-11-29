@@ -1,0 +1,9 @@
+{
+  "name": "SmartPark - Contrôle d’accès",
+  "short_name": "SmartPark",
+  "start_url": "./?gate=entry",
+  "display": "standalone",
+  "background_color": "#eef4ff",
+  "theme_color": "#0b3d91",
+  "description": "Bornes smartphone d’entrée et de sortie SmartPark"
+}

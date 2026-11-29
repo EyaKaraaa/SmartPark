@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SmartPark · QR de test</title>
+  <style>
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #eef4ff; color: #102447; font-family: system-ui, sans-serif; }
+    main { width: min(90%, 420px); padding: 28px; border: 1px solid #cedbf0; border-radius: 22px; background: white; text-align: center; box-shadow: 0 14px 40px rgba(34, 71, 129, .1); }
+    h1 { margin-top: 0; }
+    #qr { display: grid; place-items: center; min-height: 260px; }
+    code { display: block; margin-top: 18px; overflow-wrap: anywhere; color: #0b3d91; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>QR SmartPark valide</h1>
+    <p>Présentez ce QR devant la caméra de la borne d’entrée.</p>
+    <div id="qr"></div>
+    <code>SPK1:DEMO-P01:VALID</code>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+  <script>
+    new QRCode(document.getElementById('qr'), {
+      text: 'SPK1:DEMO-P01:VALID',
+      width: 256,
+      height: 256,
+      correctLevel: QRCode.CorrectLevel.H
+    });
+  </script>
+</body>
+</html>
