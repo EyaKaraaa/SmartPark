@@ -37,7 +37,12 @@ app = FastAPI(
     description="Smart Parking Management System",
     version="1.0.0"
 )
-
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://127.0.0.1:5500"],
+    allow_methods=["GET", "POST"],
+    allow_headers=["Content-Type"],
+)
 # Gestion de la connexion à la base de données
 def get_db():
     db = SessionLocal()
