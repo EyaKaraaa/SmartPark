@@ -27,3 +27,4 @@ class ReservationUpdate(BaseModel):
     date: date
     debut: time
     fin: time
+    place_id: int | None = None   # optionnel : changer de place
